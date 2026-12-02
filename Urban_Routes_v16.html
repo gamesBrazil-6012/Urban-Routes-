@@ -807,7 +807,7 @@ OT.forEach(o=>{o.b=null;if(online)mkO(o)});
 show('game');resize();radioSet(raN);run=true;last=performance.now();requestAnimationFrame(tick)}
 function exitG(){GA.sv();run=false;mute();netOff();show('menu')}
 function fs(){aud();try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
-function go(){rMode=0;fs();startGame(+$('rs').value,+$('fs').value,0,0)}
+function go(){rMode=0;fs();const A=()=>startGame(+$('rs').value,+$('fs').value,0,0);try{A()}catch(e){console.error(e);alert('Erro ao iniciar com o ônibus personalizado: '+((e&&e.message)||e)+(e&&e.stack?'\n'+String(e.stack).split('\n').slice(0,3).join('\n'):'')+'\n\nTentando com o ônibus padrão...');const sv=custG;custG=null;try{A()}catch(e2){alert('Erro ao iniciar: '+((e2&&e2.message)||e2))}finally{custG=sv}}}
 function resize(){if(!ren)return;ren.setSize(innerWidth,innerHeight,false);if(cam){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}}addEventListener('resize',resize);
 function dist2(){let md=1e9,mi=0;for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],t=cl(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1),d=Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t);if(d<md){md=d;mi=i}}return[md,mi]}
 function update(dt){GA.tick(dt);
