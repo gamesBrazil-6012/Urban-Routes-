@@ -208,12 +208,7 @@ input:focus,select:focus,#bkt:focus{outline:2px solid var(--ac);border-color:tra
 <div id="mR"><small>ÔNIBUS EM USO</small><b id="mbn"></b><small>ROTAS CONCLUÍDAS <b id="mrt">0</b></small></div></div></div>
 <div class="scr" id="rts"><h2>Escolha sua rota</h2><select id="rs" onchange="ri()"></select><div class="sm" id="ri"></div><select id="fs"></select><div class="sm">Comida para os passageiros (+10% de salário)</div><button onclick="go()">Partir</button><button class="g" onclick="show('menu')">Voltar</button></div>
 <div class="scr" id="gr"><div id="gstage"><canvas id="gpv"></canvas><button class="ga l" onclick="grNav(-1)"><svg class="ic"><use href="#i-back"/></svg></button><button class="ga r" onclick="grNav(1)"><svg class="ic"><use href="#i-next"/></svg></button><div id="gdots"></div></div><div id="gside"><h2>Garagem</h2><div class="sm" id="gm"></div><div id="gcard"></div><button id="gbuy" onclick="buy(grI)"></button><button class="g" onclick="show('menu')">Voltar</button></div></div>
-<div class="scr" id="imp"><h2>Baixe seu Ônibus!</h2><div class="sm" style="max-width:420px">Escolha o ônibus: .zip (com modelo e texturas dentro) ou direto o .glb, .gltf, .fbx, .dae ou .obj. Mods do Proton Bus vêm em pacote Unity (.unity3d / AssetBundle) e o jogo não abre esse formato direto. Abra o mod no AssetStudio (ou Unity), exporte o ônibus em .glb ou .fbx e coloque num .zip junto com as texturas. O jogo otimiza o modelo (texturas, materiais) e anima as peças cujo nome tenha wheel/roda/pneu (rodas) e steer/volante. Funciona no multiplayer.</div><input type="file" id="zf" accept=".zip,.glb,.gltf,.fbx,.dae,.obj"><div class="sm" id="zs"></div><div class="row"><button class="g" style="min-width:0" onclick="cflip^=1;ST('cf',cflip);$('zs').textContent='Frente invertida: '+(cflip?'sim':'não')">Virar 180°</button><button class="g" style="min-width:0" onclick="cust=null;custG=null;dbS('cust',null);$('zs').textContent='Ônibus padrão em uso'">Usar o padrão</button></div><button class="g" onclick="show('menu')">Voltar</button></div>
-<div class="scr" id="gf"><h2>Código de Presente</h2><input id="gfi" maxlength="30" placeholder="Digite o código" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="sm" id="gfs" style="max-width:320px"></div><button onclick="gfOk()">Resgatar</button><button class="g" onclick="show('menu')">Voltar</button></div>
-<div id="ldg"><div class="ld-bg"></div><svg class="ld-logo" viewBox="0 0 380 124"><use href="#logoG"/></svg><div class="ld-k">CARREGANDO ROTA</div>
-<div class="ld-road"><div class="ld-fill" id="ldf"><svg class="ld-bus" viewBox="0 0 120 56"><rect x="4" y="6" width="104" height="36" rx="9" fill="#2a6fdb"/><rect x="4" y="31" width="104" height="5" fill="#ffc400"/><rect x="12" y="13" width="70" height="14" rx="3" fill="#bfe3ff"/><path d="M33 13v14M54 13v14M75 13v14" stroke="#2a6fdb" stroke-width="3"/><path d="M86 13h14a3 3 0 013 3v11H86z" fill="#8fd0ff"/><rect x="104" y="33" width="8" height="5" rx="2" fill="#fff3a8"/><g class="wl"><circle cx="30" cy="44" r="9" fill="#111"/><circle cx="30" cy="44" r="4" fill="#9aa3b2"/><path d="M30 38v12M24 44h12" stroke="#111" stroke-width="2"/></g><g class="wl"><circle cx="88" cy="44" r="9" fill="#111"/><circle cx="88" cy="44" r="4" fill="#9aa3b2"/><path d="M88 38v12M82 44h12" stroke="#111" stroke-width="2"/></g></svg></div></div>
-<div class="ld-t" id="ldt"></div></div>
-<div class="scr" id="upd"><h2>Opa! Seu jogo está desatualizado</h2><div class="sm" id="updv"></div><div class="sm" style="max-width:340px">Atualize para continuar jogando. O Multiplayer não funciona em versões antigas.</div><button onclick="updGo()">Instalar</button><button class="g" onclick="show('menu')">Jogar assim mesmo</button></div>
+<div class="scr" id="imp"><h2>Baixe seu Ônibus!</h2><div class="sm" style="max-width:420px">Escolha o ônibus: um pacote .zip com modelos .3ds, texturas e configurações do Proton Bus (models.txt, rodas, volante, portas e skins), ou direto um arquivo .3ds, .glb, .gltf, .fbx, .dae ou .obj. O jogo lê as configurações do pacote, aplica as texturas em cada peça e anima rodas, volante e portas. Mods em formato Unity (.unity3d) não abrem direto: exporte para .glb ou .fbx. No multiplayer, só pacotes de até 12 MB são enviados aos outros jogadores.</div><input type="file" id="zf" accept=".zip,.3ds,.glb,.gltf,.fbx,.dae,.obj,application/zip,application/octet-stream"><div id="zp"><i></i></div><div class="sm" id="zs"></div><div class="sm" id="zi"></div><div class="row" id="zc" style="display:none"><select id="zsk"></select><select id="zq"><option value="0">Texturas: automático</option><option value="1">Qualidade baixa</option><option value="2">Qualidade média</option><option value="3">Qualidade alta</option></select></div><button class="g" id="zopt" style="display:none">OTIMIZAR ÔNIBUS</button><div class="row"><button class="g" style="min-width:0" onclick="cflip^=1;ST('cf',cflip);$('zs').textContent='Frente invertida: '+(cflip?'sim':'não')">Virar 180°</button><button class="g" style="min-width:0" onclick="urReset();cust=null;custG=null;dbS('cust',null);$('zs').textContent='Ônibus padrão em uso'">Usar o padrão</button></div><button class="g" onclick="show('menu')">Voltar</button></div>
 <div class="scr" id="bk"><h2>Backup do progresso</h2><div class="sm" style="max-width:420px">Guarde seu progresso fora do app. Se desinstalar ou trocar de celular, restaure por aqui.</div><textarea id="bkt" rows="4" placeholder="Código do backup" style="width:min(420px,92vw)"></textarea><div class="sm" id="bks"></div><div class="row"><button onclick="bkGen()">Gerar código</button><button class="g" onclick="bkCopy()">Copiar</button></div><div class="row"><button class="g" onclick="bkRest()">Restaurar do código</button><button class="g" onclick="bkFile()">Salvar arquivo</button></div><label class="pfb">Restaurar de arquivo<input type="file" accept=".json,application/json" hidden onchange="bkLoad(this)"></label><button class="g" onclick="show('cf')">Voltar</button></div>
 <div class="scr" id="cf"><h2>Configurações</h2><div id="cl" style="display:contents"></div><button class="g" onclick="show('bk')">Backup do progresso</button><button class="g" onclick="cfgReset()">Restaurar padrão</button><button class="g" onclick="show('menu')">Voltar</button></div>
 <div class="scr" id="mp0"><h2>Perfil do Multiplayer</h2><div class="pf"><div id="pfp" class="av l"></div><label class="pfb">Foto de perfil<input type="file" id="pfi" accept="image/*" hidden></label></div><input id="nk" maxlength="14" placeholder="Nickname"><input id="pwi" type="password" maxlength="30" placeholder="Senha" autocomplete="off"><label class="sm" for="bdi">Ano de nascimento</label><input id="bdi" type="text" inputmode="numeric" maxlength="4" placeholder="Ex.: 2006" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'')"><div class="sm" id="ns"></div><button onclick="nkOk()">Continuar</button><button class="g" onclick="show('menu')">Voltar</button></div>
@@ -228,7 +223,7 @@ input:focus,select:focus,#bkt:focus{outline:2px solid var(--ac);border-color:tra
 <div class="scr" id="ach"><h2>Conquistas <small id="acn"></small></h2><div id="acl"></div><button class="g" onclick="show('menu')">Voltar</button></div>
 <div id="toast"></div>
 <canvas id="g"></canvas>
-<div id="hud"><button id="ex" class="tb x" onclick="exitG()"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span>SAIR</span></button><div id="info"></div><canvas id="mm" width="120" height="120"></canvas><div id="bar"><button id="rb" class="tb" onclick="toRoad()"><svg viewBox="0 0 24 24"><path d="M8 20L11 4M16 20L13 4"/><path d="M12 6v3M12 12v3M12 18v2"/></svg><span>PISTA</span></button><button id="cb" class="tb"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2h5L16 7"/></svg><span>CÂMERA</span></button><button id="rdo" class="tb" onclick="radioNext()"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="2"/><circle cx="16" cy="14.5" r="2.7"/><path d="M6 13h5M6 16h5M7 9l10-5"/></svg><span>RÁDIO</span></button><button id="hb" class="tb"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l6 4V6L8 10H4z"/><path d="M17 9c1.5 1.5 1.5 4.5 0 6"/></svg><span>BUZINA</span></button><button id="cs" class="tb" onclick="chatIn()"><svg viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg><span>CHAT</span></button></div><div id="chat"></div><div id="sb"></div><div id="wh"></div><div id="ped"><div class="pd r" data-k="rev"><svg><use href="#i-rev"/></svg><span>RÉ</span></div><div class="pd b" data-k="brk"><svg><use href="#i-brk"/></svg><span>FREIO</span></div><div class="pd a" data-k="acc"><svg><use href="#i-acc"/></svg><span>ACELERAR</span></div></div><button id="act"></button><div id="kst"><div class="kr"><b class="kc" data-c="w,arrowup">W<small>Acelerar</small></b></div><div class="kr"><b class="kc" data-c="a,arrowleft">A<small>Esquerda</small></b><b class="kc" data-c="s,arrowdown">S<small>Ré</small></b><b class="kc" data-c="d,arrowright">D<small>Direita</small></b></div><div class="kr"><b class="kc sp" data-c="space">ESPAÇO<small>Freio</small></b></div><div class="kr"><b class="kc" data-c="e">E<small>Ação</small></b><b class="kc" data-c="c">C<small>Câmera</small></b><b class="kc" data-c="h">H<small>Buzina</small></b><b class="kc" data-c="r">R<small>Rádio</small></b><b class="kc" data-c="enter">Enter<small>Chat</small></b></div></div><div id="mst"><div id="mscr"><i id="mdot"></i></div><div id="mous"><i id="mbl"></i><i id="mbr"></i><i id="mbw"></i></div><small>Arraste para olhar</small></div></div>
+<div id="hud"><button id="ex" class="tb x" onclick="exitG()"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span>SAIR</span></button><div id="info"></div><canvas id="mm" width="120" height="120"></canvas><div id="bar"><button id="rb" class="tb" onclick="toRoad()"><svg viewBox="0 0 24 24"><path d="M8 20L11 4M16 20L13 4"/><path d="M12 6v3M12 12v3M12 18v2"/></svg><span>PISTA</span></button><button id="cb" class="tb"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l1.5-2h5L16 7"/></svg><span>CÂMERA</span></button><button id="rdo" class="tb" onclick="radioNext()"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="2"/><circle cx="16" cy="14.5" r="2.7"/><path d="M6 13h5M6 16h5M7 9l10-5"/></svg><span>RÁDIO</span></button><button id="hb" class="tb"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l6 4V6L8 10H4z"/><path d="M17 9c1.5 1.5 1.5 4.5 0 6"/></svg><span>BUZINA</span></button><button id="drb" class="tb" style="display:none" onclick="doorsTog()"><svg viewBox="0 0 24 24"><path d="M6 21V3h9l3 2v16M6 21h12M14 12h.01"/></svg><span>PORTAS</span></button><button id="cs" class="tb" onclick="chatIn()"><svg viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg><span>CHAT</span></button></div><div id="chat"></div><div id="sb"></div><div id="wh"></div><div id="ped"><div class="pd r" data-k="rev"><svg><use href="#i-rev"/></svg><span>RÉ</span></div><div class="pd b" data-k="brk"><svg><use href="#i-brk"/></svg><span>FREIO</span></div><div class="pd a" data-k="acc"><svg><use href="#i-acc"/></svg><span>ACELERAR</span></div></div><button id="act"></button><div id="kst"><div class="kr"><b class="kc" data-c="w,arrowup">W<small>Acelerar</small></b></div><div class="kr"><b class="kc" data-c="a,arrowleft">A<small>Esquerda</small></b><b class="kc" data-c="s,arrowdown">S<small>Ré</small></b><b class="kc" data-c="d,arrowright">D<small>Direita</small></b></div><div class="kr"><b class="kc sp" data-c="space">ESPAÇO<small>Freio</small></b></div><div class="kr"><b class="kc" data-c="e">E<small>Ação</small></b><b class="kc" data-c="c">C<small>Câmera</small></b><b class="kc" data-c="h">H<small>Buzina</small></b><b class="kc" data-c="r">R<small>Rádio</small></b><b class="kc" data-c="enter">Enter<small>Chat</small></b></div></div><div id="mst"><div id="mscr"><i id="mdot"></i></div><div id="mous"><i id="mbl"></i><i id="mbr"></i><i id="mbw"></i></div><small>Arraste para olhar</small></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -237,6 +232,233 @@ input:focus,select:focus,#bkt:focus{outline:2px solid var(--ac);border-color:tra
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/inflate.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/ColladaLoader.js"></script>
+<script src="lib/TDSLoader.js"></script>
+<script>
+/* TDSLoader local para Three.js r128 (Urban Routes).
+   Implementação própria e compacta do formato 3DS: malhas, UV, materiais,
+   cor, transparência, mapas de textura e grupos de material.
+   API compatível com THREE.TDSLoader: new THREE.TDSLoader(manager).parse(buffer, path) */
+(function (root) {
+  'use strict';
+
+  function parseData(buf) {
+    if (buf && buf.buffer && !(buf instanceof ArrayBuffer)) buf = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+    var dv = new DataView(buf), len = buf.byteLength;
+    var objects = [], materials = {};
+
+    function str(o, end) {
+      var s = '';
+      while (o < end) { var c = dv.getUint8(o++); if (!c) break; s += String.fromCharCode(c); }
+      return { s: s, o: o };
+    }
+    function color(o, end, out) {
+      while (o + 6 <= end) {
+        var id = dv.getUint16(o, true), l = dv.getUint32(o + 2, true);
+        if (l < 6) break;
+        if (id === 0x0010 || id === 0x0013) out.c = [dv.getFloat32(o + 6, true), dv.getFloat32(o + 10, true), dv.getFloat32(o + 14, true)];
+        else if (id === 0x0011 || id === 0x0012) out.c = [dv.getUint8(o + 6) / 255, dv.getUint8(o + 7) / 255, dv.getUint8(o + 8) / 255];
+        o += l;
+      }
+    }
+    function pct(o, end) {
+      while (o + 6 <= end) {
+        var id = dv.getUint16(o, true), l = dv.getUint32(o + 2, true);
+        if (l < 6) break;
+        if (id === 0x0030) return dv.getUint16(o + 6, true);
+        if (id === 0x0031) return dv.getFloat32(o + 6, true);
+        o += l;
+      }
+      return 0;
+    }
+    function texMap(o, end) {
+      var t = { file: '', us: 1, vs: 1, uo: 0, vo: 0 };
+      while (o + 6 <= end) {
+        var id = dv.getUint16(o, true), l = dv.getUint32(o + 2, true);
+        if (l < 6) break;
+        if (id === 0xA300) t.file = str(o + 6, o + l).s;
+        else if (id === 0xA354) t.vs = dv.getFloat32(o + 6, true);
+        else if (id === 0xA356) t.us = dv.getFloat32(o + 6, true);
+        else if (id === 0xA358) t.uo = dv.getFloat32(o + 6, true);
+        else if (id === 0xA35A) t.vo = dv.getFloat32(o + 6, true);
+        o += l;
+      }
+      return t;
+    }
+    function material(o, end) {
+      var m = { name: '', diffuse: [0.8, 0.8, 0.8], specular: [0, 0, 0], shininess: 0, transparency: 0, twoSided: false, map: null, opacityMap: null, bump: null };
+      while (o + 6 <= end) {
+        var id = dv.getUint16(o, true), l = dv.getUint32(o + 2, true);
+        if (l < 6) break;
+        var a = o + 6, e = o + l;
+        if (id === 0xA000) m.name = str(a, e).s;
+        else if (id === 0xA020) { var t = {}; color(a, e, t); if (t.c) m.diffuse = t.c; }
+        else if (id === 0xA030) { var t2 = {}; color(a, e, t2); if (t2.c) m.specular = t2.c; }
+        else if (id === 0xA040) m.shininess = pct(a, e);
+        else if (id === 0xA050) m.transparency = pct(a, e);
+        else if (id === 0xA081) m.twoSided = true;
+        else if (id === 0xA200) m.map = texMap(a, e);
+        else if (id === 0xA210) m.opacityMap = texMap(a, e);
+        else if (id === 0xA230) m.bump = texMap(a, e);
+        o += l;
+      }
+      materials[m.name] = m;
+    }
+    function mesh(o, end, name) {
+      var M = { name: name, pos: null, uv: null, idx: null, groups: [], origin: null };
+      while (o + 6 <= end) {
+        var id = dv.getUint16(o, true), l = dv.getUint32(o + 2, true);
+        if (l < 6) break;
+        var a = o + 6, e = o + l, n, i;
+        if (id === 0x4110) {
+          n = dv.getUint16(a, true); a += 2; M.pos = new Float32Array(n * 3);
+          for (i = 0; i < n * 3; i++) M.pos[i] = dv.getFloat32(a + i * 4, true);
+        } else if (id === 0x4140) {
+          n = dv.getUint16(a, true); a += 2; M.uv = new Float32Array(n * 2);
+          for (i = 0; i < n * 2; i++) M.uv[i] = dv.getFloat32(a + i * 4, true);
+        } else if (id === 0x4160) {
+          M.origin = [dv.getFloat32(a + 36, true), dv.getFloat32(a + 40, true), dv.getFloat32(a + 44, true)];
+        } else if (id === 0x4120) {
+          n = dv.getUint16(a, true); a += 2; M.idx = new Uint32Array(n * 3);
+          for (i = 0; i < n; i++) {
+            M.idx[i * 3] = dv.getUint16(a, true); M.idx[i * 3 + 1] = dv.getUint16(a + 2, true); M.idx[i * 3 + 2] = dv.getUint16(a + 4, true); a += 8;
+          }
+          while (a + 6 <= e) {
+            var sid = dv.getUint16(a, true), sl = dv.getUint32(a + 2, true);
+            if (sl < 6) break;
+            if (sid === 0x4130) {
+              var r = str(a + 6, a + sl), c = dv.getUint16(r.o, true), f = new Uint32Array(c);
+              for (i = 0; i < c; i++) f[i] = dv.getUint16(r.o + 2 + i * 2, true);
+              M.groups.push({ material: r.s, faces: f });
+            }
+            a += sl;
+          }
+        }
+        o += l;
+      }
+      return M;
+    }
+    function walk(o, end) {
+      while (o + 6 <= end) {
+        var id = dv.getUint16(o, true), l = dv.getUint32(o + 2, true);
+        if (l < 6 || o + l > end + 0) { if (l < 6) break; }
+        var a = o + 6, e = Math.min(o + l, end);
+        if (id === 0x4D4D || id === 0x3D3D) walk(a, e);
+        else if (id === 0xAFFF) material(a, e);
+        else if (id === 0x4000) {
+          var r = str(a, e);
+          var q = r.o;
+          while (q + 6 <= e) {
+            var sid = dv.getUint16(q, true), sl = dv.getUint32(q + 2, true);
+            if (sl < 6) break;
+            if (sid === 0x4100) { var mm = mesh(q + 6, q + sl, r.s); if (mm.pos && mm.idx) objects.push(mm); }
+            q += sl;
+          }
+        }
+        o += l;
+      }
+    }
+    if (len < 6 || dv.getUint16(0, true) !== 0x4D4D) throw new Error('Arquivo 3DS inválido.');
+    walk(0, len);
+    return { objects: objects, materials: materials };
+  }
+
+  /* Converte os dados em objetos Three.js. Eixos: o 3DS é Z-up; opts.zUp (padrão true) gira para Y-up. */
+  function build(THREE, data, manager, path, opts) {
+    opts = opts || {};
+    var zUp = opts.zUp !== false, group = new THREE.Group();
+    var cache = {}, loader = new THREE.TextureLoader(manager);
+    function tex(t) {
+      if (!t || !t.file) return null;
+      if (opts.getTexture) return opts.getTexture(t.file) || null;
+      var k = t.file.toLowerCase();
+      if (cache[k]) return cache[k];
+      var tx = loader.load((path || '') + t.file);
+      tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+      tx.userData.urFile = t.file;
+      if (t.us !== 1 || t.vs !== 1) tx.repeat.set(t.us || 1, t.vs || 1);
+      if (t.uo || t.vo) tx.offset.set(t.uo, t.vo);
+      return (cache[k] = tx);
+    }
+    var mats = {};
+    function mat(name) {
+      if (mats[name]) return mats[name];
+      var d = data.materials[name], m;
+      if (!d) { m = new THREE.MeshPhongMaterial({ color: 0xcccccc }); }
+      else {
+        var op = 1 - Math.min(1, d.transparency / 100);
+        m = new THREE.MeshPhongMaterial({
+          color: new THREE.Color(d.diffuse[0], d.diffuse[1], d.diffuse[2]),
+          specular: new THREE.Color(d.specular[0] * .5, d.specular[1] * .5, d.specular[2] * .5),
+          shininess: Math.max(5, d.shininess),
+          transparent: op < 1, opacity: op,
+          side: d.twoSided ? THREE.DoubleSide : THREE.FrontSide
+        });
+        var mp = tex(d.map);
+        if (mp) {
+          m.map = mp; m.color.setRGB(1, 1, 1);
+        }
+        var om = d.opacityMap && tex(d.opacityMap);
+        if (om) { m.alphaMap = om; m.transparent = true; }
+        m.userData.urTexFile = d.map ? d.map.file : '';
+      }
+      m.name = name;
+      return (mats[name] = m);
+    }
+    data.objects.forEach(function (o) {
+      var vc = o.pos.length / 3, pos = new Float32Array(o.pos.length), i;
+      for (i = 0; i < vc; i++) {
+        var x = o.pos[i * 3], y = o.pos[i * 3 + 1], z = o.pos[i * 3 + 2];
+        if (zUp) { pos[i * 3] = x; pos[i * 3 + 1] = z; pos[i * 3 + 2] = -y; } else { pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; }
+      }
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      if (o.uv && o.uv.length / 2 === vc) g.setAttribute('uv', new THREE.BufferAttribute(o.uv, 2));
+      // agrupa faces por material
+      var faceMat = new Int32Array(o.idx.length / 3).fill(-1), names = [];
+      o.groups.forEach(function (gr) {
+        var mi = names.indexOf(gr.material); if (mi < 0) { names.push(gr.material); mi = names.length - 1; }
+        for (var k = 0; k < gr.faces.length; k++) faceMat[gr.faces[k]] = mi;
+      });
+      var hasNone = false; for (i = 0; i < faceMat.length; i++) if (faceMat[i] < 0) { hasNone = true; break; }
+      if (hasNone) { names.push(''); var ni = names.length - 1; for (i = 0; i < faceMat.length; i++) if (faceMat[i] < 0) faceMat[i] = ni; }
+      var buckets = names.map(function () { return []; });
+      for (i = 0; i < faceMat.length; i++) buckets[faceMat[i]].push(o.idx[i * 3], o.idx[i * 3 + 1], o.idx[i * 3 + 2]);
+      var all = [], mlist = [], start = 0;
+      buckets.forEach(function (b, bi) {
+        if (!b.length) return;
+        g.addGroup(start, b.length, mlist.length); start += b.length;
+        for (var k = 0; k < b.length; k++) all.push(b[k]);
+        mlist.push(mat(names[bi]));
+      });
+      g.setIndex(new THREE.BufferAttribute(vc > 65535 ? new Uint32Array(all) : new Uint16Array(all), 1));
+      g.computeVertexNormals();
+      var me = new THREE.Mesh(g, mlist.length === 1 ? mlist[0] : mlist);
+      me.name = o.name;
+      if (o.origin) me.userData.tdsOrigin = o.origin;
+      group.add(me);
+    });
+    return group;
+  }
+
+  var TDSLoader = function (manager) { this.manager = manager || (root.THREE && new root.THREE.LoadingManager()); this.path = ''; this.zUp = true; };
+  TDSLoader.prototype = {
+    constructor: TDSLoader,
+    load: function (url, onLoad, onProgress, onError) {
+      var self = this, THREE = root.THREE, l = new THREE.FileLoader(this.manager);
+      l.setResponseType('arraybuffer');
+      l.load(url, function (b) { try { onLoad(self.parse(b, url.replace(/[^\/]*$/, ''))); } catch (e) { onError && onError(e); } }, onProgress, onError);
+    },
+    parse: function (buffer, path) {
+      return build(root.THREE, parseData(buffer), this.manager, path || this.path, { zUp: this.zUp });
+    }
+  };
+  TDSLoader.parseData = parseData;
+  TDSLoader.build = build;
+  if (root.THREE) root.THREE.TDSLoader = TDSLoader;
+  if (typeof module !== 'undefined') module.exports = { TDSLoader: TDSLoader, parseData: parseData };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>
 const $=i=>document.getElementById(i),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ST=(k,v)=>{try{localStorage.setItem('ur_'+k,JSON.stringify(v))}catch(e){}},LD=(k,d)=>{try{const v=localStorage.getItem('ur_'+k);return v?JSON.parse(v):d}catch(e){return d}};
@@ -553,7 +775,7 @@ function shrinkT(t){try{const i=t.image;if(!i)return;const go=()=>{const w=i.wid
 function prep(g){let n=0;const cache=new Map(),cv=m=>{if(!m)return m;if(!m.isMeshStandardMaterial){if(m.map)shrinkT(m.map);return m}let c=cache.get(m);if(c)return c;c=new THREE.MeshPhongMaterial({color:m.color,map:m.map,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest,side:m.transparent?THREE.DoubleSide:THREE.FrontSide,emissive:m.emissive||new THREE.Color(0),emissiveMap:m.emissiveMap,vertexColors:m.vertexColors,shininess:m.metalness>.5?90:30,specular:new THREE.Color(m.metalness>.5?0x777777:0x222222)});if(c.map)shrinkT(c.map);cache.set(m,c);return c};
 g.traverse(o=>{if(!o.isMesh)return;n+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;const a=[].concat(o.material).map(cv);o.material=Array.isArray(o.material)?a:a[0];a.forEach(m=>{if(!m.transparent)m.side=THREE.FrontSide;if(o.isSkinnedMesh)m.skinning=true})});return n|0}
 function wrapC(src,fl){const g=src.clone(true),b=new THREE.Box3().setFromObject(g),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),w=new THREE.Group();g.position.set(-c.x,-b.min.y,-c.z);w.add(g);if(s.x>s.z)w.rotation.y=Math.PI/2;w.scale.setScalar(14/Math.max(s.x,s.z));if(fl)w.rotation.y+=Math.PI;return w}
-function applyC(b){if(!custG)return;attachC(b,custG,cflip)}
+function applyC(b){const db=$('drb');if(b===bus&&db)db.style.display='none';if(!custG)return;attachC(b,custG,cflip);if(b===bus&&db)db.style.display=(b.cu&&b.cu.d)?'':'none'}
 function hum(){if(!HM){const G=(a,b,c,d)=>new THREE.CylinderGeometry(a,b,c,d||8);HM={g:[G(.17,.15,.6,10),G(.07,.07,.8),G(.05,.05,.55),new THREE.SphereGeometry(.13,12,10)],f:[],s:[],p:[]};
 ['#f1c8a5','#c68642','#8d5524'].forEach(s=>['#2b1d12','#6a4a22'].forEach(hc=>HM.f.push(new THREE.MeshLambertMaterial({map:TX(64,64,(x,w,h)=>{x.fillStyle=s;x.fillRect(0,0,w,h);x.fillStyle=hc;x.fillRect(0,0,w,22);x.fillRect(0,0,32,h);x.fillStyle='#fff';x.fillRect(38,32,6,4);x.fillRect(52,32,6,4);x.fillStyle='#222';x.fillRect(40,33,3,3);x.fillRect(54,33,3,3);x.fillStyle='#a33';x.fillRect(43,46,10,2)})}))));
 ['#3b6fb6','#c0392b','#27ae60','#f1c40f','#8e44ad','#ecf0f1','#e67e22'].forEach((c,i)=>HM.s.push(new THREE.MeshLambertMaterial({map:TX(32,32,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);nz(x,w,h,80);if(i%2){x.fillStyle='rgba(255,255,255,.35)';for(let y=4;y<h;y+=8)x.fillRect(0,y,w,3)}})})));
@@ -676,7 +898,7 @@ const vib=on?(Math.sin(clk*47)*.6+Math.sin(clk*31)*.4)*(.0022*(1-.6*w)+(k.acc?.0
 cam.position.y+=bob+F.by*.3+vib;cam.position.x+=sw*ch;cam.position.z-=sw*sn;cam.rotation.x+=pt*2.2+F.by*.08+vib*.5;cam.rotation.y-=wa*w*.035;cam.rotation.z=F.ro+Math.sin(F.t)*.004*w+vib}
 $('hb').onclick=null;
 const kb={l:0,r:0},KM={ArrowUp:'acc',w:'acc',W:'acc',ArrowDown:'rev',s:'rev',S:'rev',' ':'brk'},KL=/^(ArrowLeft|a|A)$/,KR=/^(ArrowRight|d|D)$/;
-addEventListener('keydown',e=>{if(!run)return;const q=KM[e.key];if(q){k[q]=1;e.preventDefault()}else if(KL.test(e.key))kb.l=1;else if(KR.test(e.key))kb.r=1;else if(/^[cC]$/.test(e.key))$('cb').onclick();else if(/^[hH]$/.test(e.key))$('hb').onclick();else if(/^[rR]$/.test(e.key))radioNext();else if(e.key=='Enter'){e.preventDefault();chatIn()}else if(/^[eE]$/.test(e.key)&&act.style.display!='none'&&!act.disabled)act.onclick()});
+addEventListener('keydown',e=>{if(!run)return;const q=KM[e.key];if(q){k[q]=1;e.preventDefault()}else if(KL.test(e.key))kb.l=1;else if(KR.test(e.key))kb.r=1;else if(/^[cC]$/.test(e.key))$('cb').onclick();else if(/^[hH]$/.test(e.key))$('hb').onclick();else if(/^[rR]$/.test(e.key))radioNext();else if(/^[pP]$/.test(e.key))doorsTog();else if(e.key=='Enter'){e.preventDefault();chatIn()}else if(/^[eE]$/.test(e.key)&&act.style.display!='none'&&!act.disabled)act.onclick()});
 addEventListener('keyup',e=>{const q=KM[e.key];if(q)k[q]=0;if(KL.test(e.key))kb.l=0;if(KR.test(e.key))kb.r=0});
 const CF=[['Qualidade gráfica','q','s',['Automática (adapta ao FPS)','Baixa','Média','Alta: realista com reflexos (só para celulares fortes)']],['Campo de visão','fov','r',50,110,5],['Distância da câmera (1ª pessoa)','cz','r',-.5,1,.05],['Ajustar câmera ao campo de visão','fa','c'],['Sensibilidade da câmera','sens','r',.4,2,.1],['Sensibilidade do volante','st','r',.5,2,.1],['Volume (motor e buzina)','vol','r',0,1,.1],['Horário','tod','s',['Dia','Fim de tarde','Noite','Automático (anoitece na rota)']],['Chuva','rain','s',['Sem chuva','Chuva sempre','Aleatória (pode chover)']],['Câmera inicial','cam','s',['Cockpit','Externa']],['Velocidade em','mph','s',['km/h','mph']],['Minimapa','map','c'],['Mostrar FPS e ping','fps','c']];
 function cfgR(){const L=$('cl');L.innerHTML='';CF.forEach(([t,key,y,a,b,st])=>{const d=document.createElement('label');d.className='set';d.append(t);let i;if(y=='s'){i=document.createElement('select');a.forEach((o,n)=>i.add(new Option(o,n)));i.value=cfg[key];i.onchange=()=>{cfg[key]=+i.value;ST('c',cfg)}}else if(y=='r'){i=document.createElement('input');i.type='range';i.min=a;i.max=b;i.step=st;i.value=cfg[key];i.oninput=()=>{cfg[key]=+i.value;ST('c',cfg)}}else{i=document.createElement('input');i.type='checkbox';i.checked=!!cfg[key];i.onchange=()=>{cfg[key]=i.checked?1:0;ST('c',cfg)}}d.append(i);L.append(d)})}
@@ -701,7 +923,7 @@ CN.lerp(CG,w);scene.fog.color.copy(CN);
 const sc=sky.material.color;if(au){if(d<.4)sc.copy(SN).lerp(SU,d/.4);else sc.copy(SU).lerp(SW,(d-.4)/.6);sc.lerp(SG,w);if(stars)stars.material.opacity=cl((.35-d)/.35,0,1);if(hl)hl.intensity=(1-d)*1.6+.3*rI}else sc.copy(SW).lerp(SG,w);
 if(hemi)hemi.intensity=(au?.35+.65*d:bH)*k;sun.intensity=(au?.1+.7*d:bS)*k}
 /* ===== mods de ônibus: .zip / .glb / .gltf / .fbx / .dae / .obj ===== */
-async function loadMod(buf,name){let fl=[{n:name,a:buf}];
+async function loadModLegacy(buf,name){let fl=[{n:name,a:buf}];
 if(/\.zip$/i.test(name)){const z=await JSZip.loadAsync(buf);fl=[];for(const o of Object.values(z.files))if(!o.dir)fl.push({n:o.name,a:await o.async('arraybuffer')})}
 const m=fl.find(f=>/\.(glb|fbx)$/i.test(f.n))||fl.find(f=>/\.(gltf|dae|obj)$/i.test(f.n));if(!m)throw 0;const res={};
 fl.forEach(f=>{if(f!==m)res[f.n.split('/').pop().toLowerCase()]=URL.createObjectURL(new Blob([f.a]))});
@@ -711,11 +933,177 @@ return new Promise((ok,no)=>{try{if(kd=='obj'){const g=new THREE.OBJLoader(mg).p
 else if(kd=='fbx')ok(new THREE.FBXLoader(mg).parse(m.a,''));
 else if(kd=='dae')ok(new THREE.ColladaLoader(mg).parse(tx(),'').scene);
 else new THREE.GLTFLoader(mg).parse(kd=='glb'?m.a:tx(),'',r=>ok(r.scene),no)}catch(e){no(e)}})}
-$('zf').onchange=async e=>{const f=e.target.files[0],z=$('zs');if(!f)return;if(typeof JSZip=='undefined'||!THREE.GLTFLoader)return z.textContent='As bibliotecas não carregaram';
-try{z.textContent='Lendo o arquivo…';const b=await f.arrayBuffer(),g=await loadMod(b,f.name),n=prep(g);cust={b,n:f.name};custG=g;dbS('cust',{b,n:f.name});sendM();z.textContent='Pronto! Ônibus montado ('+Math.round(n/1000)+' mil triângulos)'+(n>400000?'. Modelo pesado, pode travar no celular.':'. Já está em uso.')}
-catch(er){z.textContent='Não consegui montar esse modelo. Se for mod do Proton Bus (Unity), exporte o ônibus para .fbx/.glb/.obj e use o arquivo (ou um .zip com ele e as texturas).'}};
-function sendM(){bcast({t:'s',i:myId,ty:BUS[sel].ty});if(cust&&cust.b.byteLength<12e6)bcast({t:'m',i:myId,b:cust.b,nm:cust.n,f:cflip})}
-function modO(o){loadMod(o.mod.b,o.mod.n).then(g=>{if(!o.b)return;prep(g);attachC(o.b,g,o.mod.f)}).catch(()=>{})}
+/* ===== Importador de pacotes de ônibus: .zip (Proton Bus) / .3ds / .glb / .gltf / .fbx / .dae / .obj ===== */
+const UR_MAX_FILE=220*1024*1024,UR_IMG=/\.(png|jpe?g|webp|bmp|gif)$/i;
+let URP=null,urBusy=0,urSt={save:null,slim:null,before:null};
+const urSet=Object.assign({skin:'',q:0,opt:0},LD('curs',{}));
+const urMB=n=>(n/1048576).toFixed(n>=1048576*10?0:1);
+const urTick=()=>new Promise(r=>setTimeout(r,0));
+function urProg(f,msg){const p=$('zp');if(p){p.style.display=f>0&&f<1?'block':'none';p.firstChild.style.width=Math.round(f*100)+'%'}if(msg!=null){const z=$('zs');if(z)z.textContent=msg}}
+function urNorm(p){let v=String(p||'').replace(/\\/g,'/');try{v=decodeURIComponent(v)}catch(e){}return v.split(/[?#]/)[0].replace(/^\/+/,'').toLowerCase()}
+function urBase(p){const a=urNorm(p).split('/');return a[a.length-1]||''}
+function urIni(src){const r={default:{}};let c='default';for(const o of String(src||'').replace(/^\uFEFF/,'').split(/\r?\n/)){const l=o.trim();if(!l||/^[;#]/.test(l)||l.startsWith('//'))continue;const s=l.match(/^\[([^\]]+)\]$/);if(s){c=s[1].trim().toLowerCase();r[c]=r[c]||{};continue}const i=l.indexOf('=');if(i<1)continue;r[c][l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim()}return r}
+function urIndex(zip){const list=[],byPath=new Map(),byBase=new Map();for(const e of Object.values(zip.files)){if(e.dir)continue;const p=urNorm(e.name);list.push(e);byPath.set(p,e);const b=urBase(p);if(!byBase.has(b))byBase.set(b,[]);byBase.get(b).push(e)}
+const find=(want,pref)=>{const t=urNorm(want);if(!t)return null;let e=byPath.get(t);if(e)return e;for(const[p,x]of byPath)if(p.endsWith('/'+t))return x;const c=byBase.get(urBase(t));if(!c)return null;if(pref)for(const x of c)if(urNorm(x.name).indexOf(pref)>=0)return x;return c[0]};
+return{list,find}}
+async function urTxt(idx,want){const e=idx.find(want);return e?(await e.async('string')).replace(/^\uFEFF/,''):''}
+const urNum=(v,d)=>{const n=parseFloat(v);return isNaN(n)?d:n};
+
+/* ---- leitura das configurações do pacote ---- */
+function urWheelsCfg(ini){const W=[];for(const k of Object.keys(ini)){const m=k.match(/^(left|right)wheel(\d+)$/);if(!m)continue;const s=ini[k],x=urNum(s.posx,NaN),y=urNum(s.posy,NaN),z=urNum(s.posz,NaN);if(isNaN(x+y+z))continue;W.push({side:m[1],n:+m[2],p:[x,y,-z],r:urNum(s.radius,.5)})}
+if(W.length){const mz=Math.min(...W.map(w=>w.p[2]));W.forEach(w=>w.f=w.p[2]<mz+.3)}return W}
+async function urDoorsCfg(ini,idx,warn){const D=[];for(const[key,file]of Object.entries(ini.doors||{})){const m=key.match(/^(right|left)door(\d+)$/);if(!m)continue;const t=await urTxt(idx,file);if(!t){warn.push('Arquivo de porta ausente: '+file);continue}const c=urIni(t),s=c[key]||{};const type=urNum(s.anim_type,1);if(type!==1){warn.push('Porta '+key+': tipo de animação '+type+' não é suportado.');continue}
+const L=[];for(let i=1;i<=4;i++){const a=c['anim1_door'+i];if(!a)break;const x=urNum(a.posx,NaN),y=urNum(a.posy,NaN),z=urNum(a.posz,NaN);if(isNaN(x+y+z))break;L.push({p:[x,y,-z],rot:Math.abs(urNum(s['anim_rotate_'+i],90))||90})}
+D.push({side:m[1],n:+m[2],ent:s.isentrance=='1',ex:s.isexit=='1',to:Math.max(.2,urNum(s.anim_time_1,1.5)),tc:Math.max(.2,urNum(s.anim_time_2,.8)),leaves:L})}return D}
+function urSteerCfg(mi){const s=mi.steering_wheel;if(!s)return null;const x=urNum(s.posx,NaN),y=urNum(s.posy,NaN),z=urNum(s.posz,NaN);if(isNaN(x+y+z))return null;
+return{p:[x,y,-z],tilt:-urNum(s.rotx,0)*Math.PI/180,k:(urNum(s.totalturningangle,900)/2*Math.PI/180)/2.2}}
+async function urSkinSets(idx){const S=[];for(const e of idx.list){if(!/(^|\/)skins\/[^\/]+\.txt$/i.test(e.name))continue;const c=urIni(await e.async('string')).skin;if(!c)continue;const map={};for(const[k,v]of Object.entries(c)){const m=k.match(/^skin(\d+)$/);if(m)map[+m[1]]=v}if(Object.keys(map).length)S.push({name:urBase(e.name).replace(/\.txt$/,''),map})}
+S.sort((a,b)=>a.name<b.name?-1:1);return S}
+
+/* ---- texturas ---- */
+async function urDecode(blob,max){let bmp;try{bmp=await createImageBitmap(blob)}catch(e){bmp=await new Promise((ok,no)=>{const u=URL.createObjectURL(blob),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('imagem inválida'))};i.src=u})}
+const pot=v=>1<<Math.max(0,Math.round(Math.log2(Math.max(1,v)))),sc=Math.min(1,max/Math.max(bmp.width,bmp.height)),w=Math.min(max,pot(bmp.width*sc)),h=Math.min(max,pot(bmp.height*sc));
+const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,w,h);if(bmp.close)bmp.close();
+let part=0,cut=0,n=0;try{const d=x.getImageData(0,0,w,h).data;for(let i=3;i<d.length;i+=64){n++;if(d[i]<10)cut++;else if(d[i]<246)part++}}catch(e){}
+return{c,w,h,alpha:n&&part/n>.05?2:(n&&cut/n>.02?1:0)}}
+async function urGetTex(ctx,file,pref,max){const key=urBase(file)+'|'+(pref||'')+'|'+max;if(ctx.tex.has(key))return ctx.tex.get(key);const e=ctx.idx.find(file,pref);let t=null;if(e){try{const d=await urDecode(await e.async('blob'),max);t=new THREE.CanvasTexture(d.c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.userData={alpha:d.alpha,w:d.w,h:d.h,file:urBase(file)}}catch(er){console.warn('textura ilegível',file,er)}}ctx.tex.set(key,t);return t}
+function urTexMax(){const q=urSet.q||(cfg.q==0?(LOWDEV?1:2):cfg.q);return[0,256,512,1024][q]||512}
+
+/* ---- descarte de recursos ---- */
+function urDispose(g,textures){if(!g)return;g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(m=>{m.dispose();if(textures&&m.map){m.map.dispose();m.map.image=null}})})}
+function urDisposeCtx(c){if(!c)return;for(const t of c.tex.values())if(t){t.dispose();t.image=null}c.tex.clear();c.zip=null;c.idx=null}
+
+/* ---- plano de animação: marca peças de rodas, volante e portas ---- */
+function urPlan(g,R){const ms=[];g.traverse(o=>{if(o.isMesh)ms.push(o)});const bb=new Map();ms.forEach(m=>{m.geometry.computeBoundingBox();bb.set(m,m.geometry.boundingBox)});
+const ctr=m=>bb.get(m).getCenter(new THREE.Vector3()),wr=/wheel|roda|pneu|tyre|tire|jante/i,sr=/steer|volante/i,got=new Set();
+ms.forEach(m=>{if(sr.test(m.name)||!wr.test(m.name))return;const c=ctr(m);let bi=-1,bd=.6;R.wheels.forEach((w,i)=>{const d=Math.hypot(c.x-w.p[0],c.y-w.p[1],c.z-w.p[2]);if(d<bd){bd=d;bi=i}});if(bi>=0){m.userData.rw=bi;got.add(bi)}});
+R.wheels.forEach((w,i)=>{if(got.has(i))return;ms.forEach(m=>{if(m.userData.rw!=null||m.userData.rd||m.userData.rs)return;const b=bb.get(m),s=b.getSize(new THREE.Vector3()),c=ctr(m);if(Math.hypot(c.x-w.p[0],c.y-w.p[1],c.z-w.p[2])<.15&&Math.abs(s.y-2*w.r)<.6*w.r&&Math.abs(s.z-2*w.r)<.6*w.r&&s.x<.9){m.userData.rw=i;got.add(i)}})});
+R.nWheelsOk=got.size;
+if(R.steer){let best=null,bd=.35;const P=new THREE.Vector3(...R.steer.p);ms.forEach(m=>{if(!sr.test(m.name)||/base|colun|hub|suporte/i.test(m.name))return;const d=ctr(m).distanceTo(P);if(d<bd){bd=d;best=m}});if(best)best.userData.rs=1;else{R.steer=null;R.warn.push('Volante: peça não identificada, mantido sem animação.')}}
+R.doors.forEach(D=>{const pre=D.side=='right'?'rdoor':'ldoor',out=D.side=='right'?1:-1;D.leaves.forEach((L,li)=>{const re=new RegExp(pre+'_'+D.n+'x'+(li+1)+'(?![0-9])','i'),mm=ms.filter(m=>re.test(m.name)&&!/button/i.test(m.name));
+if(!mm.length){L.ok=0;R.warn.push('Porta '+D.n+' (folha '+(li+1)+'): peças não encontradas no modelo, animação desativada.');return}
+const box=new THREE.Box3();mm.forEach(m=>box.union(bb.get(m)));const P=L.p;let fd=0,fz=0;for(const x of[box.min.x,box.max.x])for(const z of[box.min.z,box.max.z]){const d=Math.hypot(x-P[0],z-P[2]);if(d>=fd){fd=d;fz=z-P[2]}}
+const c=box.getCenter(new THREE.Vector3());if(Math.hypot(c.x-P[0],c.z-P[2])>1.6){L.ok=0;R.warn.push('Porta '+D.n+': pivô fora da peça, animação desativada.');return}
+L.ang=(Math.abs(fz)>.001?Math.sign(fz)*out:-out)*L.rot*Math.PI/180;L.ok=1;mm.forEach(m=>m.userData.rd=pre[0]+D.n+'.'+(li+1))})});
+R.nDoors=R.doors.filter(D=>D.leaves.some(L=>L.ok)).length}
+
+/* ---- otimização: une peças estáticas opacas por material ---- */
+function urDraws(g){let n=0;g.traverse(o=>{if(o.isMesh)n+=Array.isArray(o.material)?Math.max(1,o.geometry.groups.length):1});return n}
+function urMerge(g){const bucket=new Map(),used=[];
+for(const m of g.children.filter(o=>o.isMesh)){const u=m.userData;if(u.rw!=null||u.rd||u.rs)continue;const mats=[].concat(m.material);if(mats.some(x=>x.transparent))continue;const geo=m.geometry,ix=geo.index;if(!ix||!geo.attributes.position)continue;
+const grs=geo.groups.length?geo.groups:[{start:0,count:ix.count,materialIndex:0}];for(const gr of grs){const mat=mats[gr.materialIndex]||mats[0];let B=bucket.get(mat);if(!B)bucket.set(mat,B={mat,list:[]});B.list.push({geo,start:gr.start,count:gr.count})}used.push(m)}
+const CAP=65000;
+for(const B of bucket.values()){const wantUV=!!B.mat.map;let acc=null;
+const flush=()=>{if(!acc||!acc.v)return;const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(acc.p.slice(0,acc.v*3),3));G.setAttribute('normal',new THREE.BufferAttribute(acc.n.slice(0,acc.v*3),3));if(wantUV)G.setAttribute('uv',new THREE.BufferAttribute(acc.u.slice(0,acc.v*2),2));G.setIndex(new THREE.BufferAttribute(Uint16Array.from(acc.i),1));const me=new THREE.Mesh(G,B.mat);me.name='UR_STATIC';g.add(me);acc=null};
+const mk=()=>({v:0,p:new Float32Array(CAP*3+9),n:new Float32Array(CAP*3+9),u:wantUV?new Float32Array(CAP*2+6):null,i:[]});
+for(const it of B.list){const A=it.geo.attributes,P=A.position.array,N=A.normal?A.normal.array:null,UV=A.uv?A.uv.array:null,ix=it.geo.index.array,map=new Int32Array(A.position.count).fill(-1);if(!acc)acc=mk();
+for(let t=it.start;t<it.start+it.count;t+=3){const a=ix[t],b=ix[t+1],c=ix[t+2],need=(map[a]<0)+(map[b]<0)+(map[c]<0);if(acc.v+need>CAP){flush();acc=mk();map.fill(-1)}
+for(const k of[a,b,c]){if(map[k]<0){const v=acc.v++;map[k]=v;acc.p[v*3]=P[k*3];acc.p[v*3+1]=P[k*3+1];acc.p[v*3+2]=P[k*3+2];if(N){acc.n[v*3]=N[k*3];acc.n[v*3+1]=N[k*3+1];acc.n[v*3+2]=N[k*3+2]}if(wantUV&&UV){acc.u[v*2]=UV[k*2];acc.u[v*2+1]=UV[k*2+1]}}acc.i.push(map[k])}}}
+flush()}
+used.forEach(m=>{g.remove(m);m.geometry.dispose()})}
+function urDedupe(g){const cache=new Map(),key=m=>[m.map?m.map.uuid:'',m.color.getHex(),m.opacity,m.transparent?1:0,m.depthWrite?1:0,m.side,m.alphaTest,m.shininess,m.specular?m.specular.getHex():'',m.alphaMap?m.alphaMap.uuid:'',m.emissive?m.emissive.getHex():''].join('|');
+const fix=m=>{if(!m.isMeshPhongMaterial)return m;const k=key(m),c=cache.get(k);if(c){if(c!==m)m.dispose();return c}cache.set(k,m);return m};
+g.traverse(o=>{if(!o.isMesh)return;o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material)});return cache.size}
+function urStats(g,ctx){let tris=0,meshes=0;const mats=new Set(),texs=new Set();g.traverse(o=>{if(!o.isMesh)return;meshes++;const gg=o.geometry;tris+=(gg.index?gg.index.count:gg.attributes.position.count)/3;[].concat(o.material).forEach(m=>{mats.add(m);if(m.map)texs.add(m.map)})});let mem=0;texs.forEach(t=>{if(t.userData&&t.userData.w)mem+=t.userData.w*t.userData.h*4*1.33});
+return{tris:Math.round(tris),meshes,draws:urDraws(g),mats:mats.size,texs:texs.size,texMB:mem/1048576}}
+
+/* ---- montagem do ônibus a partir do pacote já aberto ---- */
+async function urBuild(ctx,opt){const M=ctx.meta,max=urTexMax(),warn=M.warn.slice(),pref='textures/';
+if(ctx.max!==max){for(const t of ctx.tex.values())if(t){t.dispose();t.image=null}ctx.tex.clear();ctx.max=max}
+const sets=M.skinSets,skin=sets.find(s=>s.name==urSet.skin)||sets[0]||null;
+const need=new Map();Object.values(ctx.data.materials).forEach(m=>{if(!ctx.usedMats.has(m.name))return;[m.map,m.opacityMap].forEach(t=>{if(t&&t.file)need.set(urBase(t.file),t.file)})});
+const skinFiles=skin?Object.values(skin.map):[],all=[...need.values()],tm=new Map();let done=0,miss=[];
+for(const f of all){urProg(.35+.4*done/Math.max(1,all.length),'Preparando texturas: '+(++done)+'/'+all.length+' ('+max+' px)');const t=await urGetTex(ctx,f,pref,max);if(t)tm.set(urBase(f),t);else miss.push(f);if(done%3==0)await urTick()}
+const sk={};for(const f of skinFiles){const t=await urGetTex(ctx,f,'skins/',max);if(t)sk[urBase(f)]=t}
+urProg(.8,'Montando o ônibus…');await urTick();
+const g=THREE.TDSLoader.build(THREE,ctx.data,null,'',{zUp:true,getTexture:f=>tm.get(urBase(f))||null});g.name='UR_CUSTOM_BUS';
+// transparência: pelo canal alfa da textura e por nomes de vidro
+const seen=new Set(),glassRe=/glass|vidro|windows?_wet|_transparent_/i,gl=new Map();
+g.traverse(o=>{if(!o.isMesh)return;const isG=glassRe.test(o.name),arr=[].concat(o.material).map(m=>{if(!seen.has(m)){seen.add(m);const a=m.map&&m.map.userData?m.map.userData.alpha:0;if(a==2){m.transparent=true;m.depthWrite=false}else if(a==1){m.alphaTest=.5}}
+if(isG&&!m.transparent){let c=gl.get(m);if(!c){c=m.clone();c.transparent=true;c.depthWrite=false;c.opacity=Math.min(c.opacity,.45);gl.set(m,c)}return c}return m});o.material=Array.isArray(o.material)?arr:arr[0]});
+// skins: peças com _skinNNN_ no nome recebem a pintura escolhida
+let skinned=0;if(skin){const sc=new Map();g.traverse(o=>{if(!o.isMesh)return;const mm=o.name.match(/_skin(\d+)_/i);if(!mm)return;const f=skin.map[+mm[1]],t=f&&sk[urBase(f)];if(!t)return;const arr=[].concat(o.material).map(m=>{const k=m.uuid+'|'+t.uuid;let c=sc.get(k);if(!c){c=m.clone();c.map=t;c.color.setRGB(1,1,1);const a=t.userData.alpha;c.transparent=a==2||m.transparent&&!m.map;c.depthWrite=a!=2;c.alphaTest=a==1?.5:0;sc.set(k,c)}return c});o.material=Array.isArray(o.material)?arr:arr[0];skinned++})}
+const R={wheels:M.wheels.map(w=>({p:w.p,r:w.r,f:w.f})),doors:JSON.parse(JSON.stringify(M.doors)),steer:M.steer?JSON.parse(JSON.stringify(M.steer)):null,warn:[],nWheelsOk:0,nDoors:0};
+const before=urStats(g,ctx);urDedupe(g);urPlan(g,R);let opted=0;if(opt){urMerge(g);urDedupe(g);opted=1}
+const after=urStats(g,ctx);g.userData.urRig=R;g.userData.urName=M.name;
+ctx.info={name:M.name,models:M.modelsFound,declared:M.declared,miss,texNeed:all.length,texOk:tm.size,max,skinned,skin:skin?skin.name:'',skins:sets.map(s=>s.name),before,after,opted,warn:warn.concat(R.warn),wheelsCfg:M.wheels.length,wheelsOk:R.nWheelsOk,steer:!!R.steer,doors:R.doors.length,doorsOk:R.nDoors,extra:M.extra};
+return g}
+
+/* ---- abre o ZIP, lê models.txt e demais configurações ---- */
+async function urLoadPkg(buf,name,opt){opt=opt||{};if(!window.JSZip)throw new Error('A biblioteca JSZip não carregou.');if(!THREE.TDSLoader)throw new Error('TDSLoader não carregado. Verifique lib/TDSLoader.js.');
+urProg(.03,'Abrindo o pacote…');await urTick();const zip=await JSZip.loadAsync(buf),idx=urIndex(zip);
+const iniE=idx.list.find(e=>/\.ini$/i.test(e.name)),has3=idx.list.some(e=>/\.3ds$/i.test(e.name)),hasM=!!idx.find('models.txt');
+if(!has3&&!(iniE&&hasM))return null;
+const warn=[],ini=iniE?urIni(await iniE.async('string')):{},cf=ini.config||{};urProg(.08,'Lendo configurações…');
+const mi=urIni(await urTxt(idx,cf.models1||'models.txt')),sec=mi.part1_3ds||{};
+let decl=Object.keys(sec).filter(k=>/^model\d+$/.test(k)).sort((a,b)=>parseInt(a.slice(5))-parseInt(b.slice(5))).map(k=>sec[k]).filter(p=>/\.3ds$/i.test(p));
+if(!decl.length){decl=idx.list.filter(e=>/\.3ds$/i.test(e.name)).map(e=>e.name);if(decl.length)warn.push('models.txt não declara modelos; usando todos os .3ds do pacote.')}
+const found=[],foundNames=[];for(const p of decl){const e=idx.find(p);if(e){if(!found.includes(e)){found.push(e);foundNames.push(urBase(p))}}else warn.push('Modelo declarado e ausente do pacote: '+urBase(p))}
+if(!found.length)throw new Error('Nenhum modelo .3ds foi encontrado no pacote.');
+const data={objects:[],materials:{}};let i=0;
+for(const e of found){urProg(.1+.2*i/found.length,'Importando modelo '+(i+1)+'/'+found.length+': '+urBase(e.name));await urTick();const d=THREE.TDSLoader.parseData(await e.async('arraybuffer'));d.objects.forEach(o=>data.objects.push(o));for(const k in d.materials)if(!data.materials[k])data.materials[k]=d.materials[k];i++}
+const helper=/^_r\d[yz]\d+_$|waitdoor/i;data.objects=data.objects.filter(o=>!helper.test(o.name.trim()));
+const usedMats=new Set();data.objects.forEach(o=>o.groups.forEach(gr=>usedMats.add(gr.material)));
+const wheels=urWheelsCfg(urIni(await urTxt(idx,cf.wheels1||'wheels.txt'))),doors=await urDoorsCfg(ini,idx,warn),steer=urSteerCfg(mi),skinSets=await urSkinSets(idx);
+const snd=urIni(await urTxt(idx,cf.sounds1||'')),lig=urIni(await urTxt(idx,cf.lights1||'')),eng=urIni(await urTxt(idx,cf.engine1manual||cf.engine1auto||''));
+const cnt=o=>Object.keys(o).filter(k=>k!='default').length;
+const extra={sons:Object.keys(snd).filter(k=>/^sound\d+/.test(k)).length,luzes:cnt(lig),motor:cnt(eng)};
+const meta={name:((ini.mod||{}).name||name.replace(/\.zip$/i,'')).replace(/^\[[^\]]*\]\s*/,''),modelsFound:foundNames,declared:decl.length,wheels,doors,steer,skinSets,warn,extra};
+const ctx={zip,idx,data,usedMats,meta,tex:new Map(),max:0,info:null};
+try{const g=await urBuild(ctx,opt.remote?1:urSet.opt);if(opt.local||!opt.remote){const old=URP;URP=ctx;if(old)urDisposeCtx(old)}return g}catch(e){urDisposeCtx(ctx);throw e}}
+
+/* ---- ponto de entrada ---- */
+async function loadMod(buf,name,opt){if(/\.3ds$/i.test(name)){if(!THREE.TDSLoader)throw new Error('TDSLoader não carregado. Verifique lib/TDSLoader.js.');return THREE.TDSLoader.build(THREE,THREE.TDSLoader.parseData(buf),null,'',{zUp:true,getTexture:()=>null})}
+if(/\.zip$/i.test(name)){const g=await urLoadPkg(buf,name,opt);if(g)return g}return loadModLegacy(buf,name)}
+
+/* ---- portas e volante: animação ---- */
+function urRig(b,w){const g=w.children[0],R=g.userData.urRig,c={w:[],s:null,d:null},P=a=>new THREE.Vector3(a[0],a[1],a[2]);const part={w:{},d:{},s:[]};
+g.traverse(o=>{const u=o.userData;if(!o.isMesh||!u)return;if(u.rw!=null)(part.w[u.rw]=part.w[u.rw]||[]).push(o);else if(u.rd)(part.d[u.rd]=part.d[u.rd]||[]).push(o);else if(u.rs)part.s.push(o)});
+R.wheels.forEach((wh,i)=>{const ms=part.w[i];if(!ms)return;const st=new THREE.Group(),sp=new THREE.Group();st.position.copy(P(wh.p));g.add(st);st.add(sp);g.updateMatrixWorld(true);ms.forEach(m=>sp.attach(m));c.w.push({sp,st,ax:new THREE.Vector3(1,0,0),ay:new THREE.Vector3(0,1,0),f:!!wh.f,r:Math.max(.2,wh.r),a:0})});
+if(R.steer&&part.s.length){const tl=new THREE.Group(),sp=new THREE.Group();tl.position.copy(P(R.steer.p));g.add(tl);tl.add(sp);g.updateMatrixWorld(true);part.s.forEach(m=>sp.attach(m));tl.rotation.x=R.steer.tilt;c.s={sp,ax:new THREE.Vector3(0,1,0),k:R.steer.k}}
+const list=[];R.doors.forEach(D=>{const pre=D.side=='right'?'r':'l',lv=[];D.leaves.forEach((L,li)=>{if(!L.ok)return;const ms=part.d[pre+D.n+'.'+(li+1)];if(!ms)return;const pv=new THREE.Group();pv.position.copy(P(L.p));g.add(pv);g.updateMatrixWorld(true);ms.forEach(m=>pv.attach(m));lv.push({pv,ang:L.ang})});if(lv.length)list.push({lv,to:D.to,tc:D.tc,a:0})});
+if(list.length)c.d={t:0,list};b.cu=c}
+function urDoors(d,dt){const s=d.t?1:-1;for(const x of d.list){x.a=Math.max(0,Math.min(1,x.a+s*dt/(d.t?x.to:x.tc)));const e=x.a*x.a*(3-2*x.a);for(const l of x.lv)l.pv.rotation.y=l.ang*e}}
+function doorsTog(){if(!bus||!bus.cu||!bus.cu.d)return;bus.cu.d.t^=1}
+
+/* ---- armazenamento seguro ---- */
+async function dbSx(k,v){const d=await DB();return new Promise((ok,no)=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new Error('Gravação cancelada'))})}
+async function urSave(buf,name){try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();if(e&&e.quota){const free=e.quota-(e.usage||0),need=buf.byteLength*1.15;if(free<need)return{ok:0,msg:'Espaço insuficiente: livres '+urMB(free)+' MB, necessários '+urMB(need)+' MB. O ônibus salvo antes foi mantido.'}}}
+await dbSx('cust',{b:buf,n:name});return{ok:1,msg:'salvo ('+urMB(buf.byteLength)+' MB)'}}catch(e){return{ok:0,msg:'Não foi possível salvar ('+((e&&e.message)||'erro de armazenamento')+'). O ônibus salvo antes foi mantido.'}}}
+async function urSlim(){const c=URP;if(!c||!c.zip||!cust)return null;const keep=new Set();for(const t of c.tex.values())if(t&&t.userData.file)keep.add(t.userData.file);
+const z=new JSZip();for(const e of c.idx.list){if(UR_IMG.test(e.name)&&!keep.has(urBase(e.name))&&!/(^|\/)skins\//i.test(e.name))continue;z.file(e.name,await e.async('arraybuffer'),{compression:/\.(3ds|txt|ini|wav|obj|fbx|dae|gltf|bmp)$/i.test(e.name)?'DEFLATE':'STORE',compressionOptions:{level:1}})}
+const out=await z.generateAsync({type:'arraybuffer'});return out.byteLength<cust.b.byteLength*.95?out:null}
+
+/* ---- painel de informações ---- */
+function urInfo(){const el=$('zi'),cc=$('zc'),ob=$('zopt');if(!el)return;const c=URP&&URP.info;if(!c){el.textContent=cust?('Ônibus em uso: '+cust.n):'';if(cc)cc.style.display='none';if(ob)ob.style.display='none';return}
+const L=[],a=c.after,b=c.before;L.push('Ônibus: '+c.name);L.push('Modelos: '+c.models.length+' de '+c.declared+' declarados ('+c.models.join(', ')+')');
+L.push('Texturas: '+c.texOk+' carregadas de '+c.texNeed+' usadas, até '+c.max+' px'+(c.miss.length?'. '+c.miss.length+' ausentes no pacote (usando a cor do material)':''));
+L.push('Triângulos: cerca de '+Math.round(a.tris/1000)+' mil. Peças: '+b.meshes+(c.opted?' → '+a.meshes:'')+'. Chamadas de desenho: '+b.draws+(c.opted?' → '+a.draws:'')+'. Memória de texturas: cerca de '+Math.round(a.texMB)+' MB');
+L.push('Rodas: '+c.wheelsOk+' de '+c.wheelsCfg+' animadas. Volante: '+(c.steer?'animado':'não')+'. Portas: '+c.doorsOk+' de '+c.doors+' animadas');
+L.push('Skins: '+(c.skins.length?c.skins.length+' encontradas (em uso: '+c.skin+')':'nenhuma encontrada'));
+L.push('Otimização: '+(c.opted?'executada'+(urSt.slim?'. '+urSt.slim:''):'não executada'));
+L.push('Armazenamento: '+(urSt.save?urSt.save.msg:'—'));
+const big=cust&&cust.b.byteLength>=12e6;L.push('Multiplayer: '+(cust?(big?'NÃO sincronizado. O pacote ('+urMB(cust.b.byteLength)+' MB) passa do limite de 12 MB; os outros jogadores verão o ônibus padrão.':'o pacote será enviado aos jogadores da sala (sem confirmação de recebimento).'):'—'));
+const X=c.extra;L.push('Lidos, mas ainda não aplicados: motor/câmbio ('+X.motor+' seções), sons ('+X.sons+'), luzes ('+X.luzes+'). O jogo usa a física e o áudio padrão.');
+c.warn.forEach(w=>L.push('Aviso: '+w));if(a.tris>400000)L.push('Aviso: modelo pesado, pode travar em celulares fracos.');
+el.textContent=L.join('\n');if(cc)cc.style.display='flex';const sk=$('zsk');if(sk){sk.style.display=c.skins.length?'':'none';sk.innerHTML=c.skins.map(n=>'<option'+(n==c.skin?' selected':'')+'>'+n.replace(/[<>&]/g,'')+'</option>').join('')}
+const q=$('zq');if(q)q.value=String(urSet.q||0);if(ob){ob.style.display='';ob.textContent=c.opted?'REVERTER OTIMIZAÇÃO':'OTIMIZAR ÔNIBUS'}}
+function urErr(e){const m=(e&&e.message)||(e===0||e==null?'':String(e));if(/end of central directory|zip file|corrupt/i.test(m))return'O arquivo não parece ser um ZIP válido ou está corrompido.';if(/allocation|memory|Invalid typed array/i.test(m))return'Memória insuficiente para abrir esse pacote. Feche outros apps e tente de novo.';if(/^[A-ZÁÉÍÓÚ][^]*\.$/.test(m)&&/[ãéíóúç]|pacote|modelo|biblioteca/i.test(m))return m;return'Não consegui montar esse modelo ('+(m||'erro desconhecido')+'). Pacotes do Proton Bus precisam ter o .ini, o models.txt e os modelos .3ds. Mods Unity (.unity3d) devem ser exportados para .glb ou .fbx.'}
+async function urRebuild(msg){if(!URP||urBusy)return;urBusy=1;try{urProg(.3,msg||'Reconstruindo o ônibus…');const g=await urBuild(URP,urSet.opt);prep(g);const old=custG;custG=g;if(old&&old!==g)urDispose(old);urInfo();urProg(1,'Pronto. '+URP.info.after.tris.toLocaleString('pt-BR')+' triângulos.')}catch(e){urProg(1,urErr(e))}finally{urBusy=0;urProg(1)}}
+function urReset(){const o=custG;URP&&urDisposeCtx(URP);URP=null;urSt.save=null;urSt.slim=null;if(o)urDispose(o,1);urInfo()}
+
+$('zf').onchange=async e=>{const f=e.target.files[0],z=$('zs');if(!f||urBusy)return;if(typeof JSZip=='undefined'){z.textContent='As bibliotecas não carregaram.';e.target.value='';return}
+if(f.size>UR_MAX_FILE){z.textContent='O arquivo tem '+urMB(f.size)+' MB e passa do limite de '+urMB(UR_MAX_FILE)+' MB.';e.target.value='';return}
+urBusy=1;try{urProg(.01,'Lendo o arquivo…');await urTick();const b=await f.arrayBuffer(),g=await loadMod(b,f.name,{local:1}),n=prep(g),old=custG;cust={b,n:f.name};custG=g;if(old&&old!==g)urDispose(old);
+urProg(.95,'Salvando o pacote…');urSt.save=await urSave(b,f.name);urSt.slim=null;sendM();urInfo();urProg(1,'Pronto! Ônibus montado ('+Math.round(n/1000)+' mil triângulos).'+(urSt.save.ok?'':' '+urSt.save.msg))}
+catch(er){console.warn('importação',er);urProg(1,urErr(er))}finally{urBusy=0;e.target.value=''}};
+$('zsk').onchange=()=>{urSet.skin=$('zsk').value;ST('curs',urSet);urRebuild('Aplicando a pintura…')};
+$('zq').onchange=()=>{urSet.q=+$('zq').value;ST('curs',urSet);urRebuild('Ajustando a qualidade das texturas…')};
+$('zopt').onclick=async()=>{if(!URP||urBusy)return;urSet.opt=urSet.opt?0:1;ST('curs',urSet);await urRebuild(urSet.opt?'Otimizando o ônibus…':'Revertendo a otimização…');
+if(urSet.opt&&URP&&URP.info&&URP.info.opted){try{urProg(.5,'Removendo arquivos não usados do pacote salvo (pode demorar alguns instantes)…');const s=await urSlim();if(s){const prev=cust.b.byteLength;const r=await urSave(s,cust.n);if(r.ok){cust.b=s;urSt.save=r;urSt.slim='Pacote salvo reduzido de '+urMB(prev)+' para '+urMB(s.byteLength)+' MB'}else urSt.slim='Pacote não reduzido: '+r.msg}else urSt.slim='Pacote já enxuto, nada a descartar';sendM()}catch(e){urSt.slim='Não foi possível reduzir o pacote salvo'}urProg(1,'Otimização concluída.');urInfo()}};
+
+function sendM(){bcast({t:'s',i:myId,ty:BUS[sel].ty});if(cust&&cust.b.byteLength<12e6)bcast({t:'m',i:myId,b:cust.b,nm:cust.n,f:cflip});if(typeof urInfo=='function')urInfo()}
+function modO(o){loadMod(o.mod.b,o.mod.n,{remote:1}).then(g=>{if(!o.b)return;prep(g);attachC(o.b,g,o.mod.f)}).catch(()=>{})}
 
 /* ===== multiplayer v2: até 8 jogadores, lobby, chat, buzina, ping, interpolação ===== */
 const bad=s=>{const n=s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/@/g,'a').replace(/[^a-z]/g,'');return BAD.some(w=>n.includes(w))};
@@ -790,7 +1178,7 @@ cflip=LD('cf',0);
 const DB=()=>new Promise((ok,no)=>{const q=indexedDB.open('ur',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no()});
 async function dbS(k,v){try{const d=await DB();d.transaction('k','readwrite').objectStore('k').put(v,k)}catch(e){}}
 async function dbG(k){try{const d=await DB();return await new Promise(ok=>{const r=d.transaction('k').objectStore('k').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)})}catch(e){return null}}
-dbG('cust').then(async c=>{if(!c||!THREE.GLTFLoader)return;try{const g=await loadMod(c.b,c.n);prep(g);cust=c;custG=g;$('zs').textContent='Ônibus salvo carregado: '+c.n}catch(e){}});
+dbG('cust').then(async c=>{if(!c||!THREE.GLTFLoader)return;try{const g=await loadMod(c.b,c.n,{local:1});prep(g);cust=c;custG=g;$('zs').textContent='Ônibus salvo carregado: '+c.n;urInfo()}catch(e){console.warn('ônibus salvo',e);$('zs').textContent='Não foi possível carregar o ônibus salvo: '+urErr(e)}});
 show('menu');
 </script>
 <script>
@@ -1110,7 +1498,7 @@ B(2.2,.07,.05,cy,0,1.32,-7.08);B(2.2,.07,.05,Y(0xff2a55),0,1.32,7.08);B(2.9,.03,
 
 /* ---- modelos importados: rig de animação ---- */
 function attachC(b,src,fl){b.ext.forEach(o=>o.visible=false);const w=wrapC(src,fl);b.add(w);try{rigC(b,w)}catch(e){console.warn('rig',e)}}
-function rigC(b,w){b.cu=null;const rot=b.rotation.clone();b.rotation.set(0,0,0);b.updateMatrixWorld(true);
+function rigC(b,w){b.cu=null;if(w.children[0]&&w.children[0].userData&&w.children[0].userData.urRig)return urRig(b,w);const rot=b.rotation.clone();b.rotation.set(0,0,0);b.updateMatrixWorld(true);
 const rw=/wheel|roda|tire|tyre|pneu|jante/i,rs=/steer|volante/i,W=[];let S=null;
 w.traverse(o=>{const nm=o.name||'';if(!nm)return;if(rs.test(nm)){if(!S)S=o}else if(rw.test(nm))W.push(o)});
 const ws=new Set(W),anc=o=>{for(let p=o.parent;p;p=p.parent)if(ws.has(p))return 1;return 0},inv=new THREE.Matrix4().copy(b.matrixWorld).invert();
@@ -1118,7 +1506,7 @@ const pivot=o=>{const bx=new THREE.Box3().setFromObject(o);if(bx.isEmpty())retur
 const T=[];for(const o of W.filter(o=>!anc(o)).slice(0,16)){const p=pivot(o);if(!p)continue;T.push({sp:p.sp,st:p.st,ax:new THREE.Vector3(1,0,0).applyQuaternion(p.q),ay:new THREE.Vector3(0,1,0).applyQuaternion(p.q),f:p.z<-2&&p.y<1.4,r:p.r,a:0})}
 let sw=null;if(S){const p=pivot(S);if(p)sw={sp:p.sp,ax:new THREE.Vector3(0,0,1).applyQuaternion(p.q)}}
 b.rotation.copy(rot);b.updateMatrixWorld(true);b.cu={w:T,s:sw}}
-function cuAnim(g,sp,wa,dt){const c=g.cu,t=-wa/2.2*.5;c.w.forEach(w=>{w.a-=sp*dt/w.r;w.sp.quaternion.setFromAxisAngle(w.ax,w.a);if(w.f)w.st.quaternion.setFromAxisAngle(w.ay,t)});if(c.s)c.s.sp.quaternion.setFromAxisAngle(c.s.ax,-wa)}
+function cuAnim(g,sp,wa,dt){const c=g.cu;if(c.d)urDoors(c.d,dt);const t=-wa/2.2*.5;c.w.forEach(w=>{w.a-=sp*dt/w.r;w.sp.quaternion.setFromAxisAngle(w.ax,w.a);if(w.f)w.st.quaternion.setFromAxisAngle(w.ay,t)});if(c.s)c.s.sp.quaternion.setFromAxisAngle(c.s.ax,-wa*(c.s.k||1))}
 
 /* ---- garagem com prévia 3D ---- */
 let grI=0,gp=null;
@@ -1443,6 +1831,7 @@ if(zin){if(K.side==1){const s=khint();if(s!==K.ht){K.ht=s;ht.innerHTML=s;ht.clas
 #kbtn#kbtn,#ksw#ksw{background:linear-gradient(#ffffff1c,#ffffff08),#0d1220d0;border:1px solid #ffffff30;border-radius:14px;color:#ffd23a;letter-spacing:1.5px;box-shadow:0 6px 14px #0008}
 #act::before,.kbm #act::before{display:none}
 #act::after{background:#1a1405;border:1px solid #1a140566;color:#ffc400}
+#zp{display:none;width:100%;max-width:420px;height:6px;background:#1d2636;border-radius:3px;overflow:hidden}#zp i{display:block;height:100%;width:0;background:var(--ac)}#zi{white-space:pre-line;text-align:left;max-width:420px;font-size:12px;max-height:34vh;overflow-y:auto}#zc{gap:8px}#zc select{min-width:0;max-width:46vw;padding:8px}
 </style><script>(()=>{const cv=$('mcv');let r,sc,cm,st,bs=null,bk=-1,on=0,last=0,dr=null,ry=.6,D=24;
 try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,isLow()?1:1.75));
 sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffd8c0,0x2a1e40,1.1));const dl=new THREE.DirectionalLight(0xffb878,1);dl.position.set(30,50,40);sc.add(dl);
